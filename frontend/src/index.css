@@ -1,0 +1,259 @@
+@import "tailwindcss";
+
+/*
+ * NEXA Analytics — Warm Editorial Design System (Inspired by Claude DESIGN.md)
+ * - Default Warm Cream canvas (#FAF9F5) paired with pure paper cards (#FFFFFF) & soft sand (#F5F0E8)
+ * - Warm Terracotta Coral accent (#CC785C) + Accent Teal (#5DB8A6) + Amber (#E8A55A)
+ * - Newsreader editorial serif for main display headings + Inter UI sans + JetBrains Mono data
+ * - Warm Espresso Charcoal dark theme (#181715 -> #1F1E1B -> #252320)
+ */
+
+:root {
+  /* Claude Warm Cream Editorial Light Theme (Default — inviting, clear, human-friendly) */
+  --bg-canvas: #faf9f5;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #ffffff;
+  --bg-surface-subtle: #f5f0e8;
+  --bg-surface-card: #efe9de;
+  --bg-surface-hover: #ebe6df;
+
+  --border-subtle: #e6dfd8;
+  --border-default: #d8cfc5;
+  --border-strong: #c2b6a8;
+  --border-focus: #cc785c;
+
+  --text-primary: #141413;
+  --text-secondary: #3d3d3a;
+  --text-muted: #6c6a64;
+  --text-disabled: #8e8b82;
+
+  /* Warm Terracotta Coral Primary */
+  --accent: #cc785c;
+  --accent-hover: #b66449;
+  --accent-focus: #a9583e;
+  --accent-subtle: rgba(204, 120, 92, 0.12);
+  --accent-border: rgba(204, 120, 92, 0.34);
+  --accent-foreground: #ffffff;
+  --link-hover: #a9583e;
+
+  /* Companion Human-Friendly Semantic Palette */
+  --status-success: #2c7a67;
+  --status-success-bg: rgba(93, 184, 166, 0.15);
+  --status-warning: #b8732a;
+  --status-warning-bg: rgba(232, 165, 90, 0.18);
+  --status-danger: #c64545;
+  --status-danger-bg: rgba(198, 69, 69, 0.11);
+  --status-info: #3f7c72;
+  --status-info-bg: rgba(93, 184, 166, 0.14);
+
+  /* Balanced Warm Chart Palette */
+  --chart-1: #cc785c;
+  --chart-2: #5db8a6;
+  --chart-3: #e8a55a;
+  --chart-4: #4f6d7a;
+  --chart-5: #9d6b53;
+  --chart-6: #6b8f71;
+
+  --card-shadow: 0 1px 3px rgba(20, 20, 19, 0.05), 0 1px 2px rgba(20, 20, 19, 0.03);
+  --card-shadow-hover: 0 10px 24px -6px rgba(20, 20, 19, 0.08), 0 4px 8px -2px rgba(20, 20, 19, 0.04);
+
+  /* Backward compatibility aliases */
+  --chart-indigo: var(--chart-1);
+  --chart-emerald: var(--chart-2);
+  --chart-amber: var(--chart-3);
+  --chart-rose: var(--status-danger);
+  --chart-sky: var(--chart-4);
+  --chart-violet: var(--chart-5);
+  --chart-teal: var(--chart-2);
+  --chart-orange: var(--chart-1);
+
+  --bg-primary: var(--bg-canvas);
+  --bg-secondary: var(--bg-surface);
+  --bg-tertiary: var(--bg-surface-subtle);
+  --bg-card: var(--bg-surface);
+  --border: var(--border-default);
+  --success: var(--status-success);
+  --warning: var(--status-warning);
+  --danger: var(--status-danger);
+  --info: var(--status-info);
+}
+
+[data-theme="dark"] {
+  /* Claude Warm Espresso Dark Surfaces (#181715 -> #1F1E1B -> #252320) */
+  --bg-canvas: #181715;
+  --bg-surface: #21201d;
+  --bg-surface-elevated: #282623;
+  --bg-surface-subtle: #1f1e1b;
+  --bg-surface-card: #2c2a26;
+  --bg-surface-hover: #322f2a;
+
+  --border-subtle: #302d28;
+  --border-default: #3d3933;
+  --border-strong: #524d44;
+  --border-focus: #d9896e;
+
+  --text-primary: #faf9f5;
+  --text-secondary: #d8d3c9;
+  --text-muted: #a09d96;
+  --text-disabled: #75726b;
+
+  --accent: #d9896e;
+  --accent-hover: #e39c84;
+  --accent-focus: #cc785c;
+  --accent-subtle: rgba(217, 137, 110, 0.16);
+  --accent-border: rgba(217, 137, 110, 0.36);
+  --accent-foreground: #141413;
+  --link-hover: #e39c84;
+
+  --status-success: #66cbb8;
+  --status-success-bg: rgba(93, 184, 166, 0.16);
+  --status-warning: #eab16d;
+  --status-warning-bg: rgba(232, 165, 90, 0.16);
+  --status-danger: #e26d6d;
+  --status-danger-bg: rgba(198, 69, 69, 0.16);
+  --status-info: #66cbb8;
+  --status-info-bg: rgba(93, 184, 166, 0.15);
+
+  --chart-1: #d9896e;
+  --chart-2: #66cbb8;
+  --chart-3: #eab16d;
+  --chart-4: #8ca8b8;
+  --chart-5: #c99d84;
+  --chart-6: #8fb895;
+
+  --card-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  --card-shadow-hover: 0 12px 28px -8px rgba(0, 0, 0, 0.45);
+
+  --chart-indigo: var(--chart-1);
+  --chart-emerald: var(--chart-2);
+  --chart-amber: var(--chart-3);
+  --chart-rose: var(--status-danger);
+  --chart-sky: var(--chart-4);
+  --chart-violet: var(--chart-5);
+  --chart-teal: var(--chart-2);
+  --chart-orange: var(--chart-1);
+
+  --bg-primary: var(--bg-canvas);
+  --bg-secondary: var(--bg-surface);
+  --bg-tertiary: var(--bg-surface-subtle);
+  --bg-card: var(--bg-surface);
+  --border: var(--border-default);
+  --success: var(--status-success);
+  --warning: var(--status-warning);
+  --danger: var(--status-danger);
+  --info: var(--status-info);
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@media (min-width: 640px) {
+  html, body {
+    font-size: 15.5px;
+  }
+}
+
+@media (min-width: 1024px) {
+  html, body {
+    font-size: 16px;
+  }
+}
+
+/* Warm Humanist Serif Display Headings paired with crisp UI Sans */
+.font-editorial {
+  font-family: 'Newsreader', Georgia, Cambria, 'Times New Roman', serif;
+  letter-spacing: -0.02em;
+}
+
+#root {
+  height: 100%;
+  width: 100%;
+  display: flex;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Soft Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-default);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Tactile Warm Paper Cards */
+.nexa-panel {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  box-shadow: var(--card-shadow);
+}
+
+.nexa-panel-elevated {
+  background-color: var(--bg-surface-elevated);
+  border: 1px solid var(--border-default);
+  border-radius: 14px;
+  box-shadow: var(--card-shadow-hover);
+}
+
+/* Recharts Tooltip — Warm Elevated Paper */
+.recharts-default-tooltip {
+  background-color: var(--bg-surface-elevated) !important;
+  border: 1px solid var(--border-default) !important;
+  border-radius: 10px !important;
+  box-shadow: var(--card-shadow-hover) !important;
+  padding: 10px 14px !important;
+}
+
+.recharts-tooltip-item-name, .recharts-tooltip-item-value {
+  color: var(--text-primary) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+}
+
+button, a, input, select, textarea {
+  transition: all 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
